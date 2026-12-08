@@ -1,0 +1,5 @@
+<launch>
+    <node name="kin" pkg="arm_info" type="kinemarics_arm" output="screen">
+        <param name="urdf_file" value="$(find arm_info)/urdf/arm.urdf"/>
+    </node>
+</launch>

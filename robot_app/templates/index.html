@@ -1,0 +1,39 @@
+<html>
+  <head>
+    <title>Yahboom Dofbot</title>
+	<style type="text/css">body {background-color:#111D43}</style>
+  </head>
+  <body>
+    <section aria-label="Desk lamp" style="color:white">
+      <button type="button" data-lamp="off">Off</button>
+      <button type="button" data-lamp="white">White</button>
+      <button type="button" data-lamp="warm">Warm</button>
+      <button type="button" data-lamp="bright">Bright</button>
+      <output id="lamp-status" aria-live="polite"></output>
+    </section>
+    <script>
+      const lampStatus = document.getElementById('lamp-status');
+      async function updateLamp(command) {
+        try {
+          const options = command === undefined ? {} : {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({command})
+          };
+          const response = await fetch('{{ url_for("desk_lamp_api") }}', options);
+          const result = await response.json();
+          lampStatus.textContent = result.error || result.mode;
+        } catch (error) {
+          lampStatus.textContent = 'Lamp service unavailable';
+        }
+      }
+      for (const button of document.querySelectorAll('[data-lamp]')) {
+        button.addEventListener('click', () => updateLamp(button.dataset.lamp));
+      }
+      updateLamp();
+    </script>
+    <div>
+    <img style="width:80%;height:80%" alt="DOFBOT camera" src="{{ url_for('video_feed') }}">
+    </div>  
+</body>
+</html>

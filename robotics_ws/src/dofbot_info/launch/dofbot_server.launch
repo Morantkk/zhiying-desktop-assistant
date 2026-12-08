@@ -1,0 +1,5 @@
+<launch>
+    <node name="dofbot_server" pkg="dofbot_info" type="dofbot_server" output="screen">
+        <param name="urdf_file" value="$(find dofbot_info)/urdf/dofbot.urdf"/>
+    </node>
+</launch>
